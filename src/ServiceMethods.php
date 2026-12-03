@@ -12,19 +12,19 @@ use Traversable;
 /**
  * @template-implements IteratorAggregate<array-key, ServiceMethod>
  */
-final class ServiceMethods implements IteratorAggregate
+final readonly class ServiceMethods implements IteratorAggregate
 {
     /**
      * @var array<array-key, ServiceMethod>
      */
-    private readonly array $methods;
+    private array $methods;
 
     /**
      * @param class-string<CircuitBrokenService> $class
      */
     public function __construct(
-        private readonly string $class,
-        private readonly CircuitBreakerConfiguration $configuration,
+        private string $class,
+        private CircuitBreakerConfiguration $configuration,
         ServiceMethod ...$methods,
     ) {
         $this->methods = $methods;

@@ -9,12 +9,12 @@ use Symfony\Component\Cache\PruneableInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpKernel\CacheClearer\CacheClearerInterface;
 
-final class GenerateCircuitBrokenProxiesCacheClearer implements CacheClearerInterface
+final readonly class GenerateCircuitBrokenProxiesCacheClearer implements CacheClearerInterface
 {
     public function __construct(
-        private readonly PruneableInterface $cache,
-        private readonly Filesystem $filesystem,
-        private readonly string $cacheDirectory,
+        private PruneableInterface $cache,
+        private Filesystem $filesystem,
+        private string $cacheDirectory,
     ) {
     }
 

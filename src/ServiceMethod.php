@@ -7,15 +7,15 @@ namespace PixelFederation\CircuitBreakerBundle;
 use Throwable;
 use UnexpectedValueException;
 
-final class ServiceMethod
+final readonly class ServiceMethod
 {
     /**
      * @param array<int, class-string<Throwable>> $ignoredExceptions
      */
     public function __construct(
-        private readonly string $name,
-        private readonly ?string $fallback,
-        private readonly array $ignoredExceptions,
+        private string $name,
+        private ?string $fallback,
+        private array $ignoredExceptions,
     ) {
     }
 

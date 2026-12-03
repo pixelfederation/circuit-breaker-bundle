@@ -13,14 +13,14 @@ use ReflectionException;
 use ReflectionMethod;
 use ReflectionNamedType;
 
-final class ReflectionMethodExtractor implements MethodExtractor
+final readonly class ReflectionMethodExtractor implements MethodExtractor
 {
     /**
      * @param iterable<class-string<CircuitBrokenService>> $serviceClasses
      */
     public function __construct(
-        private readonly MetadataReader $reader,
-        private readonly iterable $serviceClasses,
+        private MetadataReader $reader,
+        private iterable $serviceClasses,
     ) {
     }
 

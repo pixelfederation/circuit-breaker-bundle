@@ -7,13 +7,15 @@ namespace PixelFederation\CircuitBreakerBundle;
 use Override;
 use Psr\Cache\CacheItemPoolInterface;
 
-final class CachedMethodExtractor implements MethodExtractor
+use function assert;
+
+final readonly class CachedMethodExtractor implements MethodExtractor
 {
     private const string CACHE_KEY = 'pixel_federation_circuit_breaker.circuit_breaker_methods';
 
     public function __construct(
-        private readonly MethodExtractor $decorated,
-        private readonly CacheItemPoolInterface $cache,
+        private MethodExtractor $decorated,
+        private CacheItemPoolInterface $cache,
     ) {
     }
 
@@ -32,7 +34,7 @@ final class CachedMethodExtractor implements MethodExtractor
 
         if ($item->isHit()) {
             $methods = $item->get();
-            \assert($methods instanceof ServicesMethods);
+            assert($methods instanceof ServicesMethods);
 
             return $methods;
         }

@@ -13,6 +13,11 @@ use ProxyManager\Signature\Exception\MissingSignatureException;
 use ReflectionClass;
 
 // phpcs:disable SlevomatCodingStandard.TypeHints.DisallowMixedTypeHint.DisallowedMixedTypeHint
+/**
+ * newInstance() is the factory of the circuit broken service proxies, only the container calls it.
+ *
+ * @psalm-api
+ */
 final class Instantiator
 {
     /**
@@ -28,9 +33,9 @@ final class Instantiator
     }
 
     /**
-     * @throws OutOfBoundsException
      * @throws InvalidSignatureException
      * @throws MissingSignatureException
+     * @throws OutOfBoundsException
      */
     public function newInstance(CircuitBrokenService $service): object
     {

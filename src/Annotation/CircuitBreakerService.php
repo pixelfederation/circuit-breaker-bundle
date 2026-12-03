@@ -8,15 +8,15 @@ use Attribute;
 use Throwable;
 
 #[Attribute(Attribute::TARGET_CLASS)]
-final class CircuitBreakerService
+final readonly class CircuitBreakerService
 {
     /**
      * @param array<int, class-string<Throwable>> $ignoreExceptions
      */
     public function __construct(
-        private readonly ?string $serviceName = null,
-        private readonly ?string $defaultFallback = null,
-        private readonly array $ignoreExceptions = [],
+        private ?string $serviceName = null,
+        private ?string $defaultFallback = null,
+        private array $ignoreExceptions = [],
     ) {
     }
 

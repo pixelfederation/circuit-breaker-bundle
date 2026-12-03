@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PixelFederation\CircuitBreakerBundle\Tests\Unit\Bridge\Symfony\Command;
 
+use Override;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use PixelFederation\CircuitBreakerBundle\Bridge\Symfony\Command\GenerateCircuitBrokenProxiesCacheWarmer;
 use PixelFederation\CircuitBreakerBundle\Generator;
@@ -12,6 +14,7 @@ use PixelFederation\CircuitBreakerBundle\ServicesMethods;
 use ProxyManager\Configuration;
 use Symfony\Component\Filesystem\Filesystem;
 
+#[CoversClass(GenerateCircuitBrokenProxiesCacheWarmer::class)]
 final class GenerateCircuitBrokenProxiesCacheWarmerTest extends TestCase
 {
     private Filesystem $filesystem;
@@ -43,6 +46,7 @@ final class GenerateCircuitBrokenProxiesCacheWarmerTest extends TestCase
         self::assertDirectoryExists($this->cacheDirectory);
     }
 
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -52,6 +56,7 @@ final class GenerateCircuitBrokenProxiesCacheWarmerTest extends TestCase
         $this->cacheDirectory = $this->baseDir . '/cache';
     }
 
+    #[Override]
     protected function tearDown(): void
     {
         parent::tearDown();

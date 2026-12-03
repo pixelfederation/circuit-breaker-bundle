@@ -1,25 +1,19 @@
 <?xml version="1.0"?>
 <psalm
+  errorLevel="1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns="https://getpsalm.org/schema/config"
   xsi:schemaLocation="https://getpsalm.org/schema/config https://psalm.dev/schema/config"
-  errorLevel="1"
-  totallyTyped="true"
+  autoloader="./vendor/autoload.php"
 >
   <projectFiles>
     <directory name="src"/>
-    <ignoreFiles>
+    <ignoreFiles allowMissingFiles="true">
       <directory name="tests"/>
+      <directory name="var"/>
       <directory name="vendor"/>
     </ignoreFiles>
   </projectFiles>
-
-  <ignoreExceptions>
-  </ignoreExceptions>
-
-  <plugins>
-  </plugins>
-
   <issueHandlers>
     <PossiblyUnusedMethod errorLevel="suppress"/>
     <UnusedClass errorLevel="suppress"/>

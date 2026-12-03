@@ -2,8 +2,12 @@
 
 declare(strict_types=1);
 
+use PixelFederation\CircuitBreakerBundle\Bridge\Symfony\PixelFederationCircuitBreakerBundle;
+use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
+use Symfony\Bundle\MonologBundle\MonologBundle;
+
 return [
-    \Symfony\Bundle\FrameworkBundle\FrameworkBundle::class => ['all' => true],
-    \Symfony\Bundle\MonologBundle\MonologBundle::class => ['all' => true],
-    \PixelFederation\CircuitBreakerBundle\Bridge\Symfony\PixelFederationCircuitBreakerBundle::class => ['all' => true],
+    FrameworkBundle::class => ['all' => true],
+    MonologBundle::class => ['all' => true],
+    PixelFederationCircuitBreakerBundle::class => ['all' => true],
 ];

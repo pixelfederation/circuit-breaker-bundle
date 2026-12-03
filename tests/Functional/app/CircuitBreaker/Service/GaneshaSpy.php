@@ -5,47 +5,43 @@ declare(strict_types=1);
 namespace PixelFederation\CircuitBreakerBundle\Tests\Functional\app\CircuitBreaker\Service;
 
 use Ackintosh\Ganesha;
+use Override;
 
-class GaneshaSpy extends Ganesha
+final class GaneshaSpy extends Ganesha
 {
     private int $failureCallCount = 0;
 
     public function __construct(
-        private readonly Ganesha $decorated
+        private readonly Ganesha $decorated,
     ) {
     }
 
-    public function failure($service): void
+    #[Override]
+    public function failure(string $service): void
     {
         $this->failureCallCount++;
         $this->decorated->failure($service);
     }
 
-    public function success($service): void
+    #[Override]
+    public function success(string $service): void
     {
         $this->decorated->success($service);
     }
 
-    public function isAvailable($service): bool
+    #[Override]
+    public function isAvailable(string $service): bool
     {
         return $this->decorated->isAvailable($service);
     }
 
+    #[Override]
     public function subscribe(callable $callable): void
     {
         $this->decorated->subscribe($callable);
     }
 
-    public static function disable(): void
-    {
-        parent::disable();
-    }
-
-    public static function enable(): void
-    {
-        parent::enable();
-    }
-
+    #[Override]
     public function reset(): void
     {
         $this->decorated->reset();
