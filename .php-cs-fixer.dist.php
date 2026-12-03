@@ -5,6 +5,12 @@ declare(strict_types=1);
 use PhpCsFixer\Config;
 use PhpCsFixer\Finder;
 
+$finder = new Finder()
+    ->in(__DIR__)
+    ->exclude('vendor')
+    ->exclude('tests')
+    ->exclude('var');
+
 return new Config()
     ->setRiskyAllowed(true)
     ->setRules([
@@ -17,9 +23,4 @@ return new Config()
         'strict_comparison' => true,
         'strict_param' => true,
     ])
-    ->setFinder(
-        Finder::create()
-            ->exclude('vendor')
-            ->exclude('tests')
-            ->in(__DIR__),
-    );
+    ->setFinder($finder);

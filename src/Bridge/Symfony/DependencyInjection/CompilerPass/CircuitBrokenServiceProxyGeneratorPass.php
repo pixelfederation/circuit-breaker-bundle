@@ -22,11 +22,11 @@ use UnexpectedValueException;
 final class CircuitBrokenServiceProxyGeneratorPass implements CompilerPassInterface
 {
     /**
+     * @throws BadMethodCallException
      * @throws InvalidArgumentException
      * @throws ReflectionException
      * @throws RuntimeException
      * @throws ServiceNotFoundException
-     * @throws BadMethodCallException
      */
     #[Override]
     public function process(ContainerBuilder $container): void

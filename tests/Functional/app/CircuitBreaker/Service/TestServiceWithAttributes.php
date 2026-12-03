@@ -4,16 +4,19 @@ declare(strict_types=1);
 
 namespace PixelFederation\CircuitBreakerBundle\Tests\Functional\app\CircuitBreaker\Service;
 
+use BadMethodCallException;
+use InvalidArgumentException;
 use PixelFederation\CircuitBreakerBundle\Annotation\CircuitBreaker;
 use PixelFederation\CircuitBreakerBundle\Annotation\CircuitBreakerService;
 use PixelFederation\CircuitBreakerBundle\CircuitBrokenService;
-use BadMethodCallException;
-use InvalidArgumentException;
 use Psr\Log\LoggerInterface;
 use RuntimeException;
 
+// the bundle generates a circuit-breaking proxy that extends the service class, so it must not be final
+// phpcs:disable PixelFederationCodingStandard.Classes.RequireAbstractOrFinal.ClassNeitherAbstractNorFinal
 #[CircuitBreakerService(defaultFallback: 'defaultFallback', ignoreExceptions: [BadMethodCallException::class])]
 class TestServiceWithAttributes implements CircuitBrokenService
+// phpcs:enable
 {
     /**
      * @var array<string>
@@ -21,7 +24,7 @@ class TestServiceWithAttributes implements CircuitBrokenService
     private array $calledMethodsWithArgs = [];
 
     public function __construct(
-        private readonly LoggerInterface $logger
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -30,6 +33,7 @@ class TestServiceWithAttributes implements CircuitBrokenService
     {
         $this->logger->debug(__FUNCTION__);
         $this->calledMethodsWithArgs[] = __FUNCTION__;
+
         throw new InvalidArgumentException(__FUNCTION__);
     }
 
@@ -38,6 +42,7 @@ class TestServiceWithAttributes implements CircuitBrokenService
     {
         $this->logger->debug(__FUNCTION__);
         $this->calledMethodsWithArgs[] = __FUNCTION__ . ':' . $withSomething;
+
         throw new InvalidArgumentException(__FUNCTION__);
     }
 
@@ -46,6 +51,7 @@ class TestServiceWithAttributes implements CircuitBrokenService
     {
         $this->logger->debug(__FUNCTION__);
         $this->calledMethodsWithArgs[] = __FUNCTION__ . ':' . $withSomething;
+
         throw new RuntimeException(__FUNCTION__);
     }
 
@@ -54,6 +60,7 @@ class TestServiceWithAttributes implements CircuitBrokenService
     {
         $this->logger->debug(__FUNCTION__);
         $this->calledMethodsWithArgs[] = __FUNCTION__ . ':' . $what;
+
         throw new InvalidArgumentException(__FUNCTION__);
     }
 
@@ -62,6 +69,7 @@ class TestServiceWithAttributes implements CircuitBrokenService
     {
         $this->logger->debug(__FUNCTION__);
         $this->calledMethodsWithArgs[] = __FUNCTION__ . ':' . $bla;
+
         throw new InvalidArgumentException(__FUNCTION__);
     }
 
@@ -84,6 +92,9 @@ class TestServiceWithAttributes implements CircuitBrokenService
         $this->calledMethodsWithArgs[] = __FUNCTION__;
     }
 
+    /**
+     * @return array<string>
+     */
     public function getCalledMethodsWithArgs(): array
     {
         return $this->calledMethodsWithArgs;

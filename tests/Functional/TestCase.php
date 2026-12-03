@@ -4,108 +4,54 @@ declare(strict_types=1);
 
 namespace PixelFederation\CircuitBreakerBundle\Tests\Functional;
 
-use Exception;
 use InvalidArgumentException;
+use Override;
 use PixelFederation\CircuitBreakerBundle\Tests\Functional\app\AppKernel;
-use PixelFederation\CircuitBreakerBundle\Tests\Functional\CompatibleKernelTestCase;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
-use Symfony\Component\Filesystem\Exception\IOException;
-use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpKernel\KernelInterface;
 
-abstract class TestCase extends CompatibleKernelTestCase
+abstract class TestCase extends KernelTestCase
 {
-    private static ?Application $application = null;
+    abstract protected static function getTestCase(): string;
 
-    /**
-     * @throws IOException
-     */
-    public static function setUpBeforeClass(): void
-    {
-        static::deleteTmpDir();
-    }
-
-    /**
-     * @throws IOException
-     */
-    public static function tearDownAfterClass(): void
-    {
-        static::deleteTmpDir();
-    }
-
-    /**
-     * @throws Exception
-     */
-    protected function tearDown():void
-    {
-        parent::tearDown();
-
-        if (self::$application !== null) {
-            self::$application = null;
-        }
-    }
-
-    /**
-     * @throws IOException
-     */
-    protected static function deleteTmpDir()
-    {
-        if (!file_exists($dir = static::getVarDir())) {
-            return;
-        }
-
-        $filesystem = new Filesystem();
-        $filesystem->remove($dir);
-    }
-
+    #[Override]
     protected static function getKernelClass(): string
     {
-        require_once __DIR__ . '/app/AppKernel.php';
-
         return AppKernel::class;
     }
 
     /**
+     * @param array<string, mixed> $options
      * @throws InvalidArgumentException
      */
+    #[Override]
     protected static function createKernel(array $options = []): KernelInterface
     {
-        $class = self::getKernelClass();
-
-        if (!isset($options['test_case'])) {
+        $testCase = $options['test_case'] ?? null;
+        if (!is_string($testCase)) {
             throw new InvalidArgumentException('The option "test_case" must be set.');
         }
 
-        return new $class(
-            static::getVarDir(),
-            $options['test_case'],
-            $options['root_config'] ?? 'config.yml',
-            $options['environment'] ?? strtolower((string) $options['test_case']),
-            $options['debug'] ?? true
+        $rootConfig = $options['root_config'] ?? 'configs/config.yaml';
+        if (!is_string($rootConfig)) {
+            throw new InvalidArgumentException('The option "root_config" must be a string.');
+        }
+
+        // APP_DEBUG comes from phpunit.dist.xml, read the same way as in KernelTestCase::createKernel()
+        // phpcs:ignore SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable
+        $appDebug = $_ENV['APP_DEBUG'] ?? $_SERVER['APP_DEBUG'] ?? true;
+        $debug = $options['debug'] ?? filter_var($appDebug, FILTER_VALIDATE_BOOL);
+
+        return new AppKernel(
+            $testCase,
+            $rootConfig,
+            strtolower($testCase),
+            (bool) $debug,
         );
     }
 
-    protected static function bootTestKernel(?string $rootConfig = null): void
+    protected static function bootTestKernel(string $rootConfig = 'configs/config.yaml'): void
     {
-        $config = 'configs/' . ($rootConfig ?? 'config.yaml');
-
-        self::bootKernel([ 'test_case' => static::getTestCase(), 'root_config' => $config ]);
-    }
-
-    abstract protected static function getTestCase(): string;
-
-    protected static function getApplication(): Application
-    {
-        if (self::$application === null) {
-            self::$application = new Application(self::$kernel);
-            self::$application->setAutoExit(false);
-        }
-
-        return self::$application;
-    }
-
-    protected static function getVarDir(): string
-    {
-        return __DIR__ . '/app/var/' .  'PXFD_CBB_' . substr(strrchr(static::class, '\\'), 1);
+        self::bootKernel(['test_case' => static::getTestCase(), 'root_config' => $rootConfig]);
     }
 }

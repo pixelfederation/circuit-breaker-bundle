@@ -13,10 +13,10 @@ use PixelFederation\CircuitBreakerBundle\Exception\ServiceIsNotAvailable;
 use Throwable;
 
 // phpcs:disable SlevomatCodingStandard.TypeHints.DisallowMixedTypeHint.DisallowedMixedTypeHint
-final class GaneshaCircuitBreaker implements CircuitBreaker
+final readonly class GaneshaCircuitBreaker implements CircuitBreaker
 {
     public function __construct(
-        private readonly Ganesha $ganesha,
+        private Ganesha $ganesha,
     ) {
     }
 

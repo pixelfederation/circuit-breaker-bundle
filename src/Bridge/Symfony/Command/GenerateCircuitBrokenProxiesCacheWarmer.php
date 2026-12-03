@@ -9,12 +9,12 @@ use PixelFederation\CircuitBreakerBundle\Generator;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpKernel\CacheWarmer\CacheWarmerInterface;
 
-final class GenerateCircuitBrokenProxiesCacheWarmer implements CacheWarmerInterface
+final readonly class GenerateCircuitBrokenProxiesCacheWarmer implements CacheWarmerInterface
 {
     public function __construct(
-        private readonly Generator $proxyGenerator,
-        private readonly Filesystem $filesystem,
-        private readonly string $cacheDirectory,
+        private Generator $proxyGenerator,
+        private Filesystem $filesystem,
+        private string $cacheDirectory,
     ) {
     }
 

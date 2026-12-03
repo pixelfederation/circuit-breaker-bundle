@@ -7,15 +7,15 @@ namespace PixelFederation\CircuitBreakerBundle;
 use PixelFederation\CircuitBreakerBundle\Annotation\CircuitBreakerService;
 use Throwable;
 
-final class CircuitBreakerConfiguration
+final readonly class CircuitBreakerConfiguration
 {
     /**
      * @param array<int, class-string<Throwable>> $ignoreExceptions
      */
     private function __construct(
-        private readonly string $serviceName,
-        private readonly ?string $defaultFallback,
-        private readonly array $ignoreExceptions,
+        private string $serviceName,
+        private ?string $defaultFallback,
+        private array $ignoreExceptions,
     ) {
     }
 
